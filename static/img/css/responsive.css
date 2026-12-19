@@ -1,0 +1,62 @@
+/* BAKUGUESSER responsive layout overrides */
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { min-width: 320px; }
+img { max-width: 100%; }
+button, input, select { font: inherit; }
+button, a, input[type="range"] { touch-action: manipulation; }
+#map-box { width: 100%; min-height: 280px; height: clamp(280px, 43vw, 460px); z-index: 1; }
+.game-main { width: 100%; max-width: 1440px; margin: 0 auto; gap: clamp(16px, 3vw, 40px); padding: 12px clamp(14px, 3vw, 40px) 32px; align-items: flex-start; }
+.image-container { flex: 1 1 0; min-width: 0; width: auto; max-width: 620px; }
+.interface-container { flex: 1.1 1 0; min-width: 0; width: auto; }
+.historical-image { width: 100%; height: auto; max-height: 72vh; object-fit: contain; }
+header { gap: 12px; flex-wrap: wrap; }
+.logo { font-size: clamp(23px, 3vw, 38px) !important; overflow-wrap: anywhere; }
+.score-badge { position: static !important; align-self: flex-end; margin: 0 0 10px; width: fit-content; max-width: 100%; }
+.settings-overlay { padding: 16px; overflow-y: auto; }
+.settings-container { max-height: 100%; overflow-y: auto; }
+.calendar-container { padding: clamp(12px, 3vw, 24px) !important; }
+.days-grid { gap: clamp(3px, 1vw, 10px) !important; }
+.day-card { min-width: 0; }
+.day-number { top: 5px !important; left: 5px !important; font-size: clamp(10px, 1.6vw, 14px) !important; }
+.finish-screen { overflow-y: auto; }
+@media (max-width: 800px) {
+  header { padding: 16px 20px !important; }
+  .game-main { flex-direction: column; align-items: stretch; }
+  .image-container, .interface-container { width: 100%; max-width: none; flex: auto; }
+  .historical-image { max-height: 55vh; }
+  #map-box { height: clamp(300px, 62vw, 430px); }
+  .score-badge { align-self: stretch; justify-content: center; }
+  .game-timer-display { margin: 0 auto 12px !important; width: fit-content; }
+}
+@media (max-width: 520px) {
+  header { padding: 13px 14px !important; }
+  .logo { font-size: 22px !important; letter-spacing: -.5px !important; }
+  .game-main { padding: 8px 12px 24px; gap: 14px; }
+  .image-container { padding: 6px; }
+  #map-box { height: 310px; min-height: 260px; }
+  .year-selector-panel { padding: 12px !important; }
+  .year-switcher { font-size: 21px !important; gap: 22px !important; }
+  .slider-wrapper { width: 94% !important; }
+  .guess-btn { font-size: 18px !important; padding: 13px !important; }
+  .info-bar { font-size: 13px !important; line-height: 1.45; }
+  .settings-title { font-size: 29px !important; }
+  .timer-btn { padding: 12px 6px !important; font-size: 14px !important; }
+  .time-picker-panel { flex-wrap: wrap; }
+  .calendar-header { padding: 0 !important; gap: 8px; }
+  .month-title { font-size: clamp(16px, 5vw, 22px) !important; text-align: center; }
+  .nav-arrow { flex: 0 0 34px; width: 34px !important; height: 34px !important; }
+  .weekday { font-size: 10px !important; }
+  .days-grid { gap: 3px !important; }
+  .day-card { aspect-ratio: .82 / 1 !important; border-radius: 6px !important; }
+  .day-number { top: 3px !important; left: 3px !important; padding: 1px 4px !important; }
+  .finish-screen { padding: 12px !important; }
+  .finish-content { border-radius: 16px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+/* Share page and landing-page viewport fixes */
+body { min-height: 100svh; }
+.share-modal { height: auto; min-height: min(580px, calc(100svh - 32px)); max-height: calc(100svh - 32px); overflow-y: auto; }
+@media (max-width: 520px) { .share-modal { padding: 18px !important; border-radius: 12px !important; } .action-buttons { flex-direction: column; margin-bottom: 20px !important; } .action-btn { width: 100%; } }
